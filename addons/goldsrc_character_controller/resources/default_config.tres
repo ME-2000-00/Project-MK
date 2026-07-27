@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EntityConfig" format=3 uid="uid://c1hjc38orbiye"]
+
+[ext_resource type="Script" uid="uid://bni8lvf6asjiw" path="res://addons/goldsrc_character_controller/scripts/entity_config.gd" id="1_dk8f7"]
+
+[resource]
+script = ExtResource("1_dk8f7")
+AUTOHOP = true

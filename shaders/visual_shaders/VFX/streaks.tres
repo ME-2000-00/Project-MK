@@ -1,0 +1,36 @@
+[gd_resource type="VisualShader" format=3 uid="uid://v6fxnao4xkn3"]
+
+[ext_resource type="Texture2D" uid="uid://dbosiah4x5p8x" path="res://images/vfx/T_4_streaks.png" id="1_biax1"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_gmyjh"]
+texture = ExtResource("1_biax1")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_biax1"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_gmyjh"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0.25, 1), 2, Vector2(0, 0)]
+op_type = 1
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_gmyjh"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeStep" id="VisualShaderNodeStep_e8tiy"]
+default_input_values = [0, Vector2(0.25, 0.25), 1, Vector2(0, 0)]
+op_type = 1
+
+[resource]
+modes/cull = 2
+flags/unshaded = true
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_gmyjh")
+nodes/fragment/2/position = Vector2(-280, 140)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_biax1")
+nodes/fragment/3/position = Vector2(-840, 180)
+nodes/fragment/4/node = SubResource("VisualShaderNodeMultiplyAdd_gmyjh")
+nodes/fragment/4/position = Vector2(-520, 240)
+nodes/fragment/5/node = SubResource("VisualShaderNodeInput_gmyjh")
+nodes/fragment/5/position = Vector2(-1340, 300)
+nodes/fragment/6/node = SubResource("VisualShaderNodeStep_e8tiy")
+nodes/fragment/6/position = Vector2(-860, 360)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 1, 3, 0, 4, 0, 4, 0, 2, 0, 5, 1, 6, 1, 6, 0, 4, 2)

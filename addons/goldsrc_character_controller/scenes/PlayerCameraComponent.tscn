@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dmqtwg515vvqp"]
+
+[ext_resource type="Script" uid="uid://bw8vxlfn5l8yb" path="res://addons/goldsrc_character_controller/scripts/player_camera_component.gd" id="1_kqf0l"]
+[ext_resource type="Shader" uid="uid://cgk2yindhgot4" path="res://shaders/post/contrast_boost.gdshader" id="2_y634p"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kbqbr"]
+custom_solver_bias = 1.0
+margin = 0.25
+radius = 0.15
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3an0c"]
+shader = ExtResource("2_y634p")
+shader_parameter/contrast = 1.0000000475
+shader_parameter/saturation = 1.0000000475
+shader_parameter/posterize_levels = 8.0000003325
+
+[node name="Player Camera Component" type="Node3D" unique_id=1673232067 node_paths=PackedStringArray("camera_arm", "camera_anchor", "camera")]
+script = ExtResource("1_kqf0l")
+camera_arm = NodePath("Spring Arm")
+camera_anchor = NodePath("Spring Arm/Camera Anchor")
+camera = NodePath("Spring Arm/Camera Anchor/Camera")
+
+[node name="Spring Arm" type="SpringArm3D" parent="." unique_id=1502637411]
+shape = SubResource("SphereShape3D_kbqbr")
+spring_length = 0.0
+margin = 0.1
+
+[node name="Camera Anchor" type="Node3D" parent="Spring Arm" unique_id=840625921]
+
+[node name="Camera" type="Camera3D" parent="Spring Arm/Camera Anchor" unique_id=1194492433]
+fov = 90.0
+near = 0.001
+
+[node name="color_boost_and_limit" type="ColorRect" parent="Spring Arm/Camera Anchor/Camera" unique_id=1000738]
+z_index = 4096
+texture_filter = 1
+material = SubResource("ShaderMaterial_3an0c")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
