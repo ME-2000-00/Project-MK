@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://clu0cwta3122s"]
+
+[ext_resource type="Script" uid="uid://0t7vo4idxtsn" path="res://scripts/gui/pause_menu_anim.gd" id="1_k6lk2"]
+[ext_resource type="Script" uid="uid://bbo3ayo7ndupc" path="res://scripts/gui/quit.gd" id="2_xdxdu"]
+
+[node name="PauseMenu" type="Control" unique_id=250298698]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k6lk2")
+
+[node name="Panel" type="Panel" parent="." unique_id=667429104]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_right = 323.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+offset_transform_visual_only = false
+
+[node name="Button" type="Button" parent="." unique_id=1622064943]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -442.0
+offset_top = -71.0
+offset_right = -375.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+text = "quit
+"
+script = ExtResource("2_xdxdu")
+
+[node name="Button3" type="Button" parent="." unique_id=547504072]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -443.0
+offset_top = -160.0
+offset_right = -374.0
+offset_bottom = -129.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+text = "settings
+
+"
+
+[node name="Button2" type="Button" parent="." unique_id=1697620739]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -442.0
+offset_top = -251.0
+offset_right = -375.0
+offset_bottom = -220.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+text = "resume"
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="mouse_entered" from="Button3" to="." method="_on_button_3_mouse_entered"]
+[connection signal="mouse_exited" from="Button3" to="." method="_on_button_3_mouse_exited"]
+[connection signal="mouse_entered" from="Button2" to="." method="_on_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="Button2" to="." method="_on_button_2_mouse_exited"]

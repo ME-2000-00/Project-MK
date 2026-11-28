@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cim5haxg4xmsl"]
+
+[ext_resource type="Script" uid="uid://cxfjatjqin60l" path="res://scripts/plr/movement/plr_movement.gd" id="1_pdpbg"]
+[ext_resource type="Script" uid="uid://c4f1mgud8f854" path="res://scripts/plr/hand_animation.gd" id="2_qsr7e"]
+[ext_resource type="PackedScene" uid="uid://bandgodhnaja7" path="res://models/blend/shot_gun.blend" id="3_hl5hi"]
+[ext_resource type="Script" uid="uid://8bmayrw2vbkp" path="res://scripts/guns/custom/shot_gun.gd" id="3_qsr7e"]
+[ext_resource type="Shader" uid="uid://cgk2yindhgot4" path="res://shaders/post/contrast_boost.gdshader" id="4_8phke"]
+[ext_resource type="PackedScene" uid="uid://clu0cwta3122s" path="res://scenes/gui/PauseMenu.tscn" id="5_ijql0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wjpwi"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wjpwi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_unb2m"]
+shader = ExtResource("4_8phke")
+shader_parameter/contrast = 1.0000000475
+shader_parameter/saturation = 1.0000000475
+shader_parameter/posterize_levels = 8.0000003325
+
+[node name="PLR" type="CharacterBody3D" unique_id=1530677155 node_paths=PackedStringArray("cam")]
+script = ExtResource("1_pdpbg")
+WALK_SPEED = 8.0
+RUN_SPEED = 16.0
+JUMP_VELOCITY = 6.0
+cam = NodePath("Camera3D")
+offset_cam = Vector3(0, 1.78, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=345657575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_wjpwi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=895404124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_wjpwi")
+
+[node name="POST" type="Control" parent="." unique_id=2022028081]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="POST" unique_id=1596740276]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+stretch_shrink = 3
+
+[node name="SubViewport" type="SubViewport" parent="POST/SubViewportContainer" unique_id=903001745]
+handle_input_locally = false
+size = Vector2i(384, 216)
+render_target_update_mode = 0
+
+[node name="color_boost_and_limit" type="ColorRect" parent="POST" unique_id=686440878]
+visible = false
+z_index = 4096
+texture_filter = 1
+material = SubResource("ShaderMaterial_unb2m")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PauseMenu" parent="." unique_id=250298698 instance=ExtResource("5_ijql0")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1187083081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0)
+
+[node name="ColorRect" type="ColorRect" parent="Camera3D" unique_id=146034679]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -0.5
+offset_right = 0.5
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="hand point" type="Node3D" parent="Camera3D" unique_id=1619060763]
+transform = Transform3D(0.994412, 0.040280614, 0.0975823, -0.04013155, 0.9991883, -0.0034906515, -0.0976437, -0.00044498313, 0.9952213, 0.901, -0.653, -0.711)
+script = ExtResource("2_qsr7e")
+
+[node name="Gun_Handler" type="Node" parent="Camera3D/hand point" unique_id=1612951325]
+
+[node name="ShotGun" type="Node3D" parent="Camera3D/hand point" unique_id=1383260733 node_paths=PackedStringArray("cam")]
+process_mode = 3
+script = ExtResource("3_qsr7e")
+cam = NodePath("../..")
+metadata/_custom_type_script = "uid://b2cvmyfwga58m"
+
+[node name="model" parent="Camera3D/hand point/ShotGun" unique_id=2010214840 instance=ExtResource("3_hl5hi")]
+transform = Transform3D(0.29999995, 1.4733814e-10, 0, 1.0868462e-09, 0.29999995, 5.820766e-11, -1.8626451e-09, -1.0186341e-10, 0.29999998, 0, 0, 0)
