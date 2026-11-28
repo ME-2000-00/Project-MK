@@ -1,9 +1,8 @@
-[gd_scene load_steps=19 format=3 uid="uid://bq2r3dtv3sjvo"]
+[gd_scene format=3 uid="uid://bq2r3dtv3sjvo"]
 
 [ext_resource type="Script" uid="uid://dsoujvrpdwj7n" path="res://addons/grassygen/center.gd" id="1_gsgdr"]
 [ext_resource type="Script" uid="uid://syyk7x22akvu" path="res://addons/grassygen/grassy_gen_gui_script.gd" id="1_qp6mq"]
 [ext_resource type="Texture2D" uid="uid://by2k7kwaabb28" path="res://images/grass.png" id="2_y58n5"]
-[ext_resource type="PackedScene" uid="uid://gnq277l7p2lv" path="res://grass.tscn" id="5_7hptj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qp6mq"]
 albedo_color = Color(0, 0.19176072, 0, 1)
@@ -68,7 +67,7 @@ shadow_size = 5
 shadow_color = Color(0, 0, 0, 0.34901962)
 shadow_offset = Vector2(4, 4)
 
-[node name="GrassyGenGui" type="Control" node_paths=PackedStringArray("quad")]
+[node name="GrassyGenGui" type="Control" unique_id=753284614 node_paths=PackedStringArray("quad")]
 clip_contents = true
 layout_mode = 3
 anchors_preset = 15
@@ -79,13 +78,13 @@ grow_vertical = 2
 script = ExtResource("1_qp6mq")
 quad = NodePath("Control/SubViewportContainer/SubViewport/Ground")
 
-[node name="OptionButton" type="OptionButton" parent="."]
+[node name="OptionButton" type="OptionButton" parent="." unique_id=852419611]
 layout_mode = 1
 offset_right = 32.0
 offset_bottom = 20.0
 flat = true
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=643009464]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 11
@@ -96,10 +95,10 @@ offset_left = -340.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="Control"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control" unique_id=1042058055]
 texture_filter = 1
-clip_contents = true
 custom_minimum_size = Vector2(340, 340)
+clip_contents = true
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -114,56 +113,56 @@ grow_vertical = 2
 stretch = true
 stretch_shrink = 2
 
-[node name="SubViewport" type="SubViewport" parent="Control/SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="Control/SubViewportContainer" unique_id=1691172929]
 own_world_3d = true
 handle_input_locally = false
 canvas_item_default_texture_filter = 0
 size = Vector2i(170, 170)
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="Control/SubViewportContainer/SubViewport"]
+[node name="Camera3D" type="Camera3D" parent="Control/SubViewportContainer/SubViewport" unique_id=1724046390]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5000001, 0, -0.5000001, 0.8660254, 0, 5, 8)
 projection = 1
 size = 10.853354
 
-[node name="Ground" type="MeshInstance3D" parent="Control/SubViewportContainer/SubViewport"]
+[node name="Ground" type="MeshInstance3D" parent="Control/SubViewportContainer/SubViewport" unique_id=2020053736]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 12, 0, 0, 0)
 mesh = SubResource("PlaneMesh_iykj4")
 skeleton = NodePath("../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Control/SubViewportContainer/SubViewport/Ground"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Control/SubViewportContainer/SubViewport/Ground" unique_id=1010518277]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Control/SubViewportContainer/SubViewport/Ground/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Control/SubViewportContainer/SubViewport/Ground/StaticBody3D" unique_id=44475804]
 shape = SubResource("ConcavePolygonShape3D_gsgdr")
 
-[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="Control/SubViewportContainer/SubViewport/Ground"]
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="Control/SubViewportContainer/SubViewport/Ground" unique_id=1608607721]
 multimesh = SubResource("MultiMesh_y58n5")
 
-[node name="Center" type="Node3D" parent="Control/SubViewportContainer/SubViewport"]
-transform = Transform3D(0.33472142, 0, -0.9455891, 0, 1, 0, 0.9455891, 0, 0.33472142, 0, 0, 0)
+[node name="Center" type="Node3D" parent="Control/SubViewportContainer/SubViewport" unique_id=1050302419]
+transform = Transform3D(0.5751881, 0, -0.8218125, 0, 1, 0, 0.8218125, 0, 0.5751881, 0, 0, 0)
 script = ExtResource("1_gsgdr")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Control/SubViewportContainer/SubViewport/Center"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Control/SubViewportContainer/SubViewport/Center" unique_id=547919344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5)
 mesh = SubResource("CapsuleMesh_iykj4")
 skeleton = NodePath("../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Control/SubViewportContainer/SubViewport/Center/MeshInstance3D"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Control/SubViewportContainer/SubViewport/Center/MeshInstance3D" unique_id=1493605677]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Control/SubViewportContainer/SubViewport/Center/MeshInstance3D/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Control/SubViewportContainer/SubViewport/Center/MeshInstance3D/StaticBody3D" unique_id=448255065]
 shape = SubResource("ConcavePolygonShape3D_iykj4")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Control/SubViewportContainer/SubViewport"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Control/SubViewportContainer/SubViewport" unique_id=1637212989]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Control/SubViewportContainer/SubViewport"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Control/SubViewportContainer/SubViewport" unique_id=402929836]
 environment = SubResource("Environment_t2j1s")
 
-[node name="grass" parent="Control/SubViewportContainer/SubViewport" instance=ExtResource("5_7hptj")]
+[node name="grass" parent="Control/SubViewportContainer/SubViewport" unique_id=375428183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="Label" type="Label" parent="Control"]
+[node name="Label" type="Label" parent="Control" unique_id=413430797]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.118827164

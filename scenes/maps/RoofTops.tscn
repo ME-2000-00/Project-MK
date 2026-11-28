@@ -1,0 +1,635 @@
+[gd_scene format=3 uid="uid://bnf3hqttrvy4f"]
+
+[ext_resource type="Script" uid="uid://oxwrxvmaxo4v" path="res://scripts/map.gd" id="1_4kjxs"]
+[ext_resource type="Material" uid="uid://bbtqdpsv7f1bx" path="res://mat/new_shader_material.tres" id="1_aicur"]
+[ext_resource type="Script" uid="uid://bxcvdaboyl7xm" path="res://scripts/area_3d.gd" id="2_a458l"]
+[ext_resource type="PackedScene" uid="uid://hwog5my8lbhs" path="res://scenes/maps/roof toop stuffs/stuff.tscn" id="3_gk7i2"]
+[ext_resource type="PackedScene" uid="uid://bimt2okwtdvgj" path="res://scenes/maps/roof toop stuffs/jump_pad.tscn" id="4_wvfks"]
+[ext_resource type="Script" uid="uid://cb225fhughpq3" path="res://scripts/spawn_points.gd" id="6_q1iig"]
+[ext_resource type="PackedScene" uid="uid://c87gi8y7n0qs7" path="res://scenes/maps/roof toop stuffs/orb_spawner.tscn" id="7_ov8n2"]
+[ext_resource type="AudioStream" uid="uid://dq5v2od6iw4mg" path="res://audio/cliffordjohnson-city-above-far-ambience-car-479129.mp3" id="8_e60l6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aicur"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sun_angle_max = 7.9
+sun_curve = 1000000.0
+
+[sub_resource type="Sky" id="Sky_6uqi0"]
+sky_material = SubResource("ProceduralSkyMaterial_aicur")
+
+[sub_resource type="Environment" id="Environment_a458l"]
+background_mode = 2
+sky = SubResource("Sky_6uqi0")
+tonemap_mode = 2
+ssao_intensity = 4.0
+ssao_power = 2.0
+ssao_detail = 5.0
+ssil_sharpness = 1.0
+glow_enabled = true
+glow_normalized = true
+glow_bloom = 0.5
+fog_enabled = true
+fog_mode = 1
+fog_sun_scatter = 0.1
+fog_density = 1.0
+fog_height = -78.28
+fog_height_density = 0.1
+fog_depth_curve = 0.43527386
+fog_depth_begin = 0.0
+fog_depth_end = 0.0
+volumetric_fog_density = 0.0
+adjustment_enabled = true
+adjustment_saturation = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aw248"]
+size = Vector3(1000, 10, 1000)
+
+[node name="RoofTops" type="Node3D" unique_id=787271067 node_paths=PackedStringArray("spawn_points")]
+script = ExtResource("1_4kjxs")
+spawn_points = [NodePath("spawn_points/Node3D"), NodePath("spawn_points/Node3D2"), NodePath("spawn_points/Node3D3"), NodePath("spawn_points/Node3D4")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=30161520]
+environment = SubResource("Environment_a458l")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1961387444]
+transform = Transform3D(-0.7132504, -0.51261264, 0.47801903, 0, 0.6819984, 0.7313537, -0.7009093, 0.52163833, -0.4864356, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=883014236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_a458l")
+void_damage = 50
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=462329103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -47, 0)
+shape = SubResource("BoxShape3D_aw248")
+
+[node name="map_csg_railgun" type="CSGCombiner3D" parent="." unique_id=1005212519 groups=["orb_spawner", "railgun_mount"]]
+use_collision = true
+
+[node name="buidling" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=2076849133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/buidling" unique_id=1187355313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -101.590805, 0)
+use_collision = true
+size = Vector3(40, 203.37338, 40)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/buidling" unique_id=1379314980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, 1.407959, -0.01166153)
+operation = 2
+size = Vector3(39, 3.815918, 39)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/buidling" unique_id=266845097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3623705, 1.4418488, 12.506022)
+size = Vector3(9.476074, 4.337677, 4.4921875)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/buidling" unique_id=1125656214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338017, 1.3503304, 12.482097)
+operation = 2
+size = Vector3(8.644409, 3.7066116, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/buidling" unique_id=1133073549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.427358, 1.2317219, 12.081698)
+operation = 2
+size = Vector3(2.4657288, 3.4713478, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="map_csg_railgun/buidling" unique_id=9800443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.644471, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="map_csg_railgun/buidling" unique_id=941500969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.083761, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/buidling" unique_id=55133194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0912485, 2.2992325, 9.913273)
+size = Vector3(2.1064453, 1.3943024, 1.0780029)
+material = ExtResource("1_aicur")
+
+[node name="buidling2" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=1958138861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -45.285522)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/buidling2" unique_id=1200759147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -101.590805, 0)
+use_collision = true
+size = Vector3(40, 203.37338, 40)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/buidling2" unique_id=1061907385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, 1.407959, -0.01166153)
+operation = 2
+size = Vector3(39, 3.815918, 39)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/buidling2" unique_id=1642972704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3623705, 1.4418488, 12.506022)
+size = Vector3(9.476074, 4.337677, 4.4921875)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/buidling2" unique_id=448325125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338017, 1.3503304, 12.482097)
+operation = 2
+size = Vector3(8.644409, 3.7066116, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/buidling2" unique_id=237401550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.427358, 1.2317219, 12.081698)
+operation = 2
+size = Vector3(2.4657288, 3.4713478, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="map_csg_railgun/buidling2" unique_id=979763776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.644471, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="map_csg_railgun/buidling2" unique_id=733974271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.083761, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/buidling2" unique_id=2057457922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0912485, 2.2992325, 9.913273)
+size = Vector3(2.1064453, 1.3943024, 1.0780029)
+material = ExtResource("1_aicur")
+
+[node name="buidling3" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=1140204225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.050323, -0.5, -22.391102)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/buidling3" unique_id=1211786743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -101.590805, 0)
+use_collision = true
+size = Vector3(40, 203.37338, 40)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/buidling3" unique_id=2043519591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, 1.407959, -0.01166153)
+operation = 2
+size = Vector3(39, 3.815918, 39)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/buidling3" unique_id=1058531582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3623705, 1.4418488, 12.506022)
+size = Vector3(9.476074, 4.337677, 4.4921875)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/buidling3" unique_id=133161285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338017, 1.3503304, 12.482097)
+operation = 2
+size = Vector3(8.644409, 3.7066116, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/buidling3" unique_id=255250166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.427358, 1.2317219, 12.081698)
+operation = 2
+size = Vector3(2.4657288, 3.4713478, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="map_csg_railgun/buidling3" unique_id=36602944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.644471, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="map_csg_railgun/buidling3" unique_id=2118725278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.083761, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/buidling3" unique_id=1483508813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0912485, 2.2992325, 9.913273)
+size = Vector3(2.1064453, 1.3943024, 1.0780029)
+material = ExtResource("1_aicur")
+
+[node name="buidling4" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=853548021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.589294, -2.336193, -18.329191)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/buidling4" unique_id=2009186416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -101.590805, 0)
+use_collision = true
+size = Vector3(40, 203.37338, 40)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/buidling4" unique_id=360684145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, 1.407959, -0.01166153)
+operation = 2
+size = Vector3(39, 3.815918, 39)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/buidling4" unique_id=1036004740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3623705, 1.4418488, 12.506022)
+size = Vector3(9.476074, 4.337677, 4.4921875)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/buidling4" unique_id=1860783742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338017, 1.3503304, 12.482097)
+operation = 2
+size = Vector3(8.644409, 3.7066116, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/buidling4" unique_id=163351569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.427358, 1.2317219, 12.081698)
+operation = 2
+size = Vector3(2.4657288, 3.4713478, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="map_csg_railgun/buidling4" unique_id=1233954670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.644471, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="map_csg_railgun/buidling4" unique_id=1629048315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.083761, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/buidling4" unique_id=1769278011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0912485, 2.2992325, 9.913273)
+size = Vector3(2.1064453, 1.3943024, 1.0780029)
+material = ExtResource("1_aicur")
+
+[node name="buidling5" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=919206001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3852997, -11.375919, 48.50775)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/buidling5" unique_id=1026301051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -101.590805, 0)
+use_collision = true
+size = Vector3(40, 203.37338, 40)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/buidling5" unique_id=1748711658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, 1.407959, -0.01166153)
+operation = 2
+size = Vector3(39, 3.815918, 39)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/buidling5" unique_id=360415270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3623705, 1.4418488, 12.506022)
+size = Vector3(9.476074, 4.337677, 4.4921875)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/buidling5" unique_id=483572813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338017, 1.3503304, 12.482097)
+operation = 2
+size = Vector3(8.644409, 3.7066116, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/buidling5" unique_id=2142838849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.427358, 1.2317219, 12.081698)
+operation = 2
+size = Vector3(2.4657288, 3.4713478, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="map_csg_railgun/buidling5" unique_id=1311878252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.644471, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="map_csg_railgun/buidling5" unique_id=498884470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.083761, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/buidling5" unique_id=777078082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0912485, 2.2992325, 9.913273)
+size = Vector3(2.1064453, 1.3943024, 1.0780029)
+material = ExtResource("1_aicur")
+
+[node name="buidling6" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=1418527510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.06636, 19.434631, 47.76922)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=1846538936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -101.590805, 0)
+use_collision = true
+size = Vector3(40, 203.37338, 40)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=2084123477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, 1.407959, -0.01166153)
+operation = 2
+size = Vector3(39, 3.815918, 39)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=1677834677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, -13.323147, -9.711704)
+operation = 2
+size = Vector3(39, 3.815918, 23.114563)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=1505888129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47039795, -13.323147, -18.918274)
+size = Vector3(30.111572, 3.815918, 0.6893921)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=2078753054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.077629, -13.323147, -14.163635)
+size = Vector3(29.751587, 3.815918, 0.6893921)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=1773720141]
+transform = Transform3D(0.9725787, 0, -0.23257403, 0, 1, 0, 0.23257403, 0, 0.9725787, -3.327839, -13.323147, -6.419674)
+size = Vector3(26.143188, 3.815918, 0.6893921)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=851702569]
+transform = Transform3D(0.7863721, 0, 0.61775315, 0, 1, 0, -0.61775315, 0, 0.7863721, -0.55877304, -13.323147, -8.594978)
+size = Vector3(7.382477, 3.815918, 0.6893921)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=365087294]
+transform = Transform3D(0.04390657, 0, 0.9990356, 0, 1, 0, -0.9990356, 0, 0.04390657, -10.722477, -13.323147, -0.6711731)
+size = Vector3(5.121414, 3.815918, 0.6893921)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=34740763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, -15.988264, -20.558956)
+size = Vector3(39, 1.5111084, 1.4802094)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=375578149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3623705, 1.4418488, 12.506022)
+size = Vector3(9.476074, 4.337677, 4.4921875)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=720913254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338017, 1.3503304, 12.482097)
+operation = 2
+size = Vector3(8.644409, 3.7066116, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=1215971038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.427358, 1.2317219, 12.081698)
+operation = 2
+size = Vector3(2.4657288, 3.4713478, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="map_csg_railgun/buidling6" unique_id=1164709020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.644471, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="map_csg_railgun/buidling6" unique_id=2050973941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.083761, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/buidling6" unique_id=1762300836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0912485, 2.2992325, 9.913273)
+size = Vector3(2.1064453, 1.3943024, 1.0780029)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="map_csg_railgun/buidling6" unique_id=1550860569]
+transform = Transform3D(0.7863717, 0, 0.61775213, 0, 1, 0, -0.61775213, 0, 0.7863717, 17.335953, -13.271145, -7.053192)
+radius = 2.6586914
+height = 4.6625977
+smooth_faces = false
+material = ExtResource("1_aicur")
+
+[node name="JumpPad" parent="map_csg_railgun/buidling6" unique_id=1333133141 instance=ExtResource("4_wvfks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.84636, -30.964436, -78.694435)
+force = 25
+
+[node name="buidling7" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=999056714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.99284, 2.9597282, 0.13404846)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/buidling7" unique_id=1301332180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -101.590805, 0)
+use_collision = true
+size = Vector3(40, 203.37338, 40)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/buidling7" unique_id=1803781123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, 1.407959, -0.01166153)
+operation = 2
+size = Vector3(39, 3.815918, 39)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/buidling7" unique_id=1433692542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3623705, 1.4418488, 12.506022)
+size = Vector3(9.476074, 4.337677, 4.4921875)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/buidling7" unique_id=125987384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338017, 1.3503304, 12.482097)
+operation = 2
+size = Vector3(8.644409, 3.7066116, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/buidling7" unique_id=172682472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.427358, 1.2317219, 12.081698)
+operation = 2
+size = Vector3(2.4657288, 3.4713478, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="map_csg_railgun/buidling7" unique_id=1590949945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.644471, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="map_csg_railgun/buidling7" unique_id=1532617682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.083761, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/buidling7" unique_id=1154871523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0912485, 2.2992325, 9.913273)
+size = Vector3(2.1064453, 1.3943024, 1.0780029)
+material = ExtResource("1_aicur")
+
+[node name="buidling8" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=1687995014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.51572, -11.129805, -43.7872)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/buidling8" unique_id=1662921818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -101.590805, 0)
+use_collision = true
+size = Vector3(40, 203.37338, 40)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/buidling8" unique_id=441563030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013507843, 1.407959, -0.01166153)
+operation = 2
+size = Vector3(39, 3.815918, 39)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/buidling8" unique_id=1465344246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3623705, 1.4418488, 12.506022)
+size = Vector3(9.476074, 4.337677, 4.4921875)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/buidling8" unique_id=1864538618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338017, 1.3503304, 12.482097)
+operation = 2
+size = Vector3(8.644409, 3.7066116, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/buidling8" unique_id=1660288846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.427358, 1.2317219, 12.081698)
+operation = 2
+size = Vector3(2.4657288, 3.4713478, 4.0185547)
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="map_csg_railgun/buidling8" unique_id=379183157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.644471, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="map_csg_railgun/buidling8" unique_id=661732232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.083761, 0.32974243, 10.083256)
+radius = 0.24169922
+height = 2.6594849
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/buidling8" unique_id=1115955231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0912485, 2.2992325, 9.913273)
+size = Vector3(2.1064453, 1.3943024, 1.0780029)
+material = ExtResource("1_aicur")
+
+[node name="crane" type="CSGCombiner3D" parent="map_csg_railgun" unique_id=808825936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.52325, 0, 12.342405)
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map_csg_railgun/crane" unique_id=1701921732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -68.91669, 0)
+size = Vector3(10, 226.68127, 10)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map_csg_railgun/crane" unique_id=103436488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -68.91669, 0)
+size = Vector3(8, 226.681, 8)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map_csg_railgun/crane" unique_id=1100547514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.579773, 49.36, 0)
+size = Vector3(101.185425, 10, 10)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map_csg_railgun/crane" unique_id=1492150077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.885521, 31.903374, 0)
+size = Vector3(5, 5, 5)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map_csg_railgun/crane" unique_id=471204439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.21904, 31.958672, 0)
+operation = 2
+size = Vector3(13.81636, 4.4020996, 4.423828)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="map_csg_railgun/crane" unique_id=127138496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.557049, 31.516838, 0)
+operation = 2
+size = Vector3(2.667225, 3.5184326, 5.413086)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="map_csg_railgun/crane" unique_id=1965966150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018497467, 41.90914, 0.0423584)
+operation = 2
+size = Vector3(9.341286, 24.30304, 9.500244)
+material = ExtResource("1_aicur")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="map_csg_railgun/crane" unique_id=398008452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0592842, 43.116066, -2.9190264)
+operation = 2
+size = Vector3(2.844349, 24.30304, 2.8209229)
+material = ExtResource("1_aicur")
+
+[node name="Stuff" parent="map_csg_railgun" unique_id=658511593 instance=ExtResource("3_gk7i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5701447, -0.27313328, -0.21398926)
+
+[node name="Stuff2" parent="map_csg_railgun" unique_id=1856299949 instance=ExtResource("3_gk7i2")]
+transform = Transform3D(0.92217565, 0, -0.38677132, 0, 1, 0, 0.38677132, 0, 0.92217565, 0.6111593, -0.27313328, -46.139862)
+
+[node name="Stuff3" parent="map_csg_railgun" unique_id=575787190 instance=ExtResource("3_gk7i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.980202, -11.14911, 47.188496)
+
+[node name="Stuff4" parent="map_csg_railgun" unique_id=1053694321 instance=ExtResource("3_gk7i2")]
+transform = Transform3D(0.99893, 0, 0.04625094, 0, 1, 0, -0.04625094, 0, 0.99893, -51.3489, -2.1091928, -18.451263)
+
+[node name="Stuff5" parent="map_csg_railgun" unique_id=1512928155 instance=ExtResource("3_gk7i2")]
+transform = Transform3D(0.87374216, 0, 0.48638934, 0, 1, 0, -0.48638934, 0, 0.87374216, 47.429375, -0.272645, -22.912212)
+
+[node name="Stuff6" parent="map_csg_railgun" unique_id=120663429 instance=ExtResource("3_gk7i2")]
+transform = Transform3D(0.8365849, 0, 0.54783726, 0, 1, 0, -0.54783726, 0, 0.8365849, 91.401634, -10.902772, -43.51757)
+
+[node name="Stuff7" parent="map_csg_railgun" unique_id=649364300 instance=ExtResource("3_gk7i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.764366, 3.1868277, -0.39501473)
+
+[node name="JumpPad" parent="." unique_id=823506483 instance=ExtResource("4_wvfks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7573938, -11.775918, 32.398964)
+force = 25
+
+[node name="JumpPad2" parent="." unique_id=663474079 instance=ExtResource("4_wvfks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.093864, 19.034634, 31.643517)
+force = 18
+
+[node name="JumpPad3" parent="." unique_id=1729202954 instance=ExtResource("4_wvfks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.079765, 2.559729, 17.871038)
+
+[node name="JumpPad4" parent="." unique_id=581518169 instance=ExtResource("4_wvfks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.400433, 29.857622, 9.46316)
+force = 25
+
+[node name="spawn_points" type="Node" parent="." unique_id=466033431]
+script = ExtResource("6_q1iig")
+
+[node name="Node3D" type="Node3D" parent="spawn_points" unique_id=585656504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.4292, -2.3985767, -32.213722)
+
+[node name="Node3D2" type="Node3D" parent="spawn_points" unique_id=111408967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3799143, 0, -60.77336)
+
+[node name="Node3D3" type="Node3D" parent="spawn_points" unique_id=140459204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.692597, -11.495583, 61.061718)
+
+[node name="Node3D4" type="Node3D" parent="spawn_points" unique_id=1862766247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.18725, 3.1061497, 17.374508)
+
+[node name="jorb_spawners" type="Node" parent="." unique_id=1218305675]
+
+[node name="Spawner" parent="jorb_spawners" unique_id=260693005 instance=ExtResource("7_ov8n2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.740635, 18.934639, 58.999504)
+
+[node name="Spawner2" parent="jorb_spawners" unique_id=1157004884 instance=ExtResource("7_ov8n2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.14575, -2.8362007, -32.680996)
+
+[node name="Spawner3" parent="jorb_spawners" unique_id=422663170 instance=ExtResource("7_ov8n2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99.11662, -11.63278, -31.279144)
+
+[node name="ambinece" type="AudioStreamPlayer" parent="." unique_id=1338370987]
+stream = ExtResource("8_e60l6")
+volume_db = -35.0
+bus = &"ambience bus"
+
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]

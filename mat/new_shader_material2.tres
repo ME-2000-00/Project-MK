@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cs5tjt3eemot6"]
+
+[ext_resource type="Shader" uid="uid://c3afxjqc32kdh" path="res://shaders/spatial/outline.gdshader" id="1_u2xkp"]
+[ext_resource type="Shader" uid="uid://be8xpm741yijo" path="res://shaders/spatial/floor.gdshader" id="2_c5rbr"]
+[ext_resource type="Texture2D" uid="uid://cspevs22m41wp" path="res://images/unit2.png" id="3_u2xkp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fmeju"]
+render_priority = 0
+shader = ExtResource("1_u2xkp")
+shader_parameter/thickness = 0.0999999977648
+shader_parameter/line_color = Color(0, 0, 0, 1)
+
+[resource]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_fmeju")
+shader = ExtResource("2_c5rbr")
+shader_parameter/enable_normal_map = true
+shader_parameter/enable_roughness = true
+shader_parameter/roughness = 1.0
+shader_parameter/x_albedo = ExtResource("3_u2xkp")
+shader_parameter/x_scale = 1.0
+shader_parameter/y_albedo = ExtResource("3_u2xkp")
+shader_parameter/y_scale = 1.0
+shader_parameter/z_albedo = ExtResource("3_u2xkp")
+shader_parameter/z_scale = 1.0

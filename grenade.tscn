@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dlvo5xd8p5cu3"]
+
+[ext_resource type="Script" uid="uid://dgdst0vbl84x5" path="res://scripts/grenade.gd" id="1_gju2f"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_msj8a"]
+radius = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_msj8a"]
+shading_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.37413925, 0.37413928, 0.37413922, 1)
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_aw248"]
+material = SubResource("StandardMaterial3D_msj8a")
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 4
+
+[node name="Grenade" type="CharacterBody3D" unique_id=1213762999]
+collision_layer = 8
+script = ExtResource("1_gju2f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=57873128]
+shape = SubResource("SphereShape3D_msj8a")
+
+[node name="Lifetime" type="Timer" parent="." unique_id=975777008]
+wait_time = 8.0
+one_shot = true
+autostart = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1802833897]
+mesh = SubResource("SphereMesh_aw248")

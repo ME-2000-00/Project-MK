@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bimt2okwtdvgj"]
+
+[ext_resource type="Script" uid="uid://iy21uif2svhy" path="res://scripts/rope.gd" id="1_0imb0"]
+[ext_resource type="Material" uid="uid://bbtqdpsv7f1bx" path="res://mat/new_shader_material.tres" id="1_087lb"]
+[ext_resource type="Material" uid="uid://cs5tjt3eemot6" path="res://mat/new_shader_material2.tres" id="2_sifiy"]
+[ext_resource type="Texture2D" uid="uid://o4fc6m2vl2xb" path="res://images/brackeys_vfx_bundle/particles/alpha/spotlight_05_a.png" id="4_dtai5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aw248"]
+size = Vector3(3, 0.2, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0imb0"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_dtai5")
+billboard_mode = 1
+grow = true
+grow_amount = 2.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_aw248"]
+material = SubResource("StandardMaterial3D_0imb0")
+
+[sub_resource type="Curve" id="Curve_dtai5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(0.24819279, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="JumpPad" type="CSGCombiner3D" unique_id=1333133141]
+use_collision = true
+script = ExtResource("1_0imb0")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1988317706]
+size = Vector3(3, 0.2, 3)
+material = ExtResource("1_087lb")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1945574191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07291263, 0)
+size = Vector3(2.8, 0.2, 2.8)
+material = ExtResource("2_sifiy")
+
+[node name="jump_area" type="Area3D" parent="." unique_id=771369283]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="jump_area" unique_id=1281159139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17114687, 0)
+shape = SubResource("BoxShape3D_aw248")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1608903118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28610915, 0)
+lifetime = 0.4
+explosiveness = 0.2
+mesh = SubResource("QuadMesh_aw248")
+emission_shape = 3
+emission_box_extents = Vector3(1.5, 0.2, 1.5)
+gravity = Vector3(0, 1, 0)
+linear_accel_max = 50.0
+scale_amount_curve = SubResource("Curve_dtai5")
+color = Color(0.48235294, 0, 0, 1)
+hue_variation_min = -0.2
+hue_variation_max = 0.45
+
+[connection signal="body_entered" from="jump_area" to="." method="_on_jump_area_body_entered"]
+[connection signal="body_exited" from="jump_area" to="." method="_on_jump_area_body_exited"]

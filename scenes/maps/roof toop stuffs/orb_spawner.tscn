@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c87gi8y7n0qs7"]
+
+[ext_resource type="Script" uid="uid://dsx46o1vn4cwj" path="res://scripts/spawner.gd" id="1_2ko2o"]
+[ext_resource type="Material" uid="uid://bbtqdpsv7f1bx" path="res://mat/new_shader_material.tres" id="1_er3gs"]
+
+[node name="Spawner" type="CSGCombiner3D" unique_id=260693005 groups=["orb_spawner"]]
+script = ExtResource("1_2ko2o")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1568379000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05621338, 0)
+height = 0.11242676
+cone = true
+material = ExtResource("1_er3gs")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=1524672500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05621338, 0)
+radius = 0.4111328
+height = 0.11242676
+material = ExtResource("1_er3gs")

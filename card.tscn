@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cnd71yters7np"]
+
+[ext_resource type="Script" uid="uid://nb7rjktmct7g" path="res://scripts/card.gd" id="1_kikvd"]
+[ext_resource type="Shader" uid="uid://b2no3ibx0whwq" path="res://shaders/canvas/card.gdshader" id="2_rjlel"]
+[ext_resource type="Texture2D" uid="uid://dyugkbw40eaf6" path="res://images/card.png" id="3_q5obu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kikvd"]
+shader = ExtResource("2_rjlel")
+shader_parameter/Sampler1 = ExtResource("3_q5obu")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q5obu"]
+shader = ExtResource("2_rjlel")
+
+[node name="Card" type="Control" unique_id=1211648086]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kikvd")
+
+[node name="cardtex" type="ColorRect" parent="." unique_id=2028864930]
+texture_filter = 1
+material = SubResource("ShaderMaterial_kikvd")
+custom_minimum_size = Vector2(150, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=2127234281]
+custom_minimum_size = Vector2(130, 230)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="type" type="ColorRect" parent="Control" unique_id=1508877924]
+texture_filter = 1
+material = SubResource("ShaderMaterial_q5obu")
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 110.0
+grow_horizontal = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6

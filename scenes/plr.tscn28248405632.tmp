@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cim5haxg4xmsl"]
+
+[ext_resource type="Script" uid="uid://cxfjatjqin60l" path="res://scripts/plr/movement/plr_movement.gd" id="1_pdpbg"]
+[ext_resource type="Script" uid="uid://c4f1mgud8f854" path="res://scripts/plr/hand_animation.gd" id="2_qsr7e"]
+[ext_resource type="Shader" uid="uid://cgk2yindhgot4" path="res://shaders/post/contrast_boost.gdshader" id="4_8phke"]
+[ext_resource type="PackedScene" uid="uid://bq0r8qmvolndb" path="res://models/blend/revolver.blend" id="9_ijql0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wjpwi"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wjpwi"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_w4peb"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Camera3D:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Camera3D/hand point/REVOLVER:position")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[sub_resource type="Animation" id="Animation_qsr7e"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CamHolder/Camera3D/hand point/REVOLVER/revolver_model")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_pdpbg"]
+resource_name = "shoot"
+length = 4.0
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CamHolder/Camera3D/hand point/REVOLVER/revolver_model")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 180, 0, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qsr7e"]
+_data = {
+&"RESET": SubResource("Animation_qsr7e"),
+&"shoot": SubResource("Animation_pdpbg")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_unb2m"]
+shader = ExtResource("4_8phke")
+shader_parameter/contrast = 1.0000000475
+shader_parameter/saturation = 2.0
+shader_parameter/posterize_levels = 8.0000003325
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_aw248"]
+radius = 0.4
+
+[node name="PLR" type="CharacterBody3D" unique_id=1530677155 node_paths=PackedStringArray("cam", "cam_holder", "hand_point", "raycast")]
+collision_layer = 2
+floor_stop_on_slope = false
+floor_constant_speed = true
+script = ExtResource("1_pdpbg")
+JUMP_VELOCITY = null
+CAMERA_SENS = 0.001
+cam = NodePath("CamHolder/Camera3D")
+cam_holder = NodePath("CamHolder")
+offset_cam = null
+health = null
+ammo = null
+mags = null
+DEBUG = true
+cam_tilt = 0.1
+wpn_tilt = 0.2
+weapon_rot_amount = 0.001
+hand_point = NodePath("CamHolder/Camera3D/hand point")
+raycast = NodePath("CamHolder/Camera3D/RayCast3D")
+auto_bhop = true
+air_cap = null
+air_accel = null
+air_move_speed = null
+WALK_SPEED = null
+RUN_SPEED = null
+ground_accel = null
+ground_deccel = null
+ground_friction = null
+CROUCH_TRANSLATE = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=345657575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_wjpwi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=895404124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+layers = 2
+mesh = SubResource("CapsuleMesh_wjpwi")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=979729499]
+replication_config = SubResource("SceneReplicationConfig_w4peb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=471278628]
+libraries/ = SubResource("AnimationLibrary_qsr7e")
+
+[node name="CamHolder" type="Node3D" parent="." unique_id=2040141587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CamHolder" unique_id=1187083081]
+cull_mask = 1048573
+
+[node name="RayCast3D" type="RayCast3D" parent="CamHolder/Camera3D" unique_id=1146481017]
+target_position = Vector3(0, 0, -75)
+collision_mask = 2
+
+[node name="hand point" type="Node3D" parent="CamHolder/Camera3D" unique_id=1619060763]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.85507476, -0.506302, -0.92304105)
+script = ExtResource("2_qsr7e")
+
+[node name="REVOLVER" type="Node3D" parent="CamHolder/Camera3D/hand point" unique_id=520480177]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="revolver_model" parent="CamHolder/Camera3D/hand point/REVOLVER" unique_id=757297718 instance=ExtResource("9_ijql0")]
+transform = Transform3D(0.09999998, 0, 0, 0, 0.09999999, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="color_boost_and_limit" type="ColorRect" parent="CamHolder/Camera3D" unique_id=686440878]
+z_index = 4096
+texture_filter = 1
+material = SubResource("ShaderMaterial_unb2m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="top collider" type="Area3D" parent="." unique_id=1108854608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.01, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="top collider" unique_id=793282193]
+shape = SubResource("CylinderShape3D_aw248")
+
+[connection signal="body_entered" from="top collider" to="." method="_on_top_collider_body_entered"]
+[connection signal="body_exited" from="top collider" to="." method="_on_top_collider_body_exited"]

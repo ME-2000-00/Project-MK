@@ -1,0 +1,357 @@
+[gd_scene format=3 uid="uid://d3pg55cnmrsbg"]
+
+[ext_resource type="Script" uid="uid://dno3mkhljypm1" path="res://scripts/main.gd" id="1_rarhs"]
+[ext_resource type="Script" uid="uid://dv0mkpxxv48qr" path="res://scripts/gui/menu_handler.gd" id="2_vcsgt"]
+[ext_resource type="Script" uid="uid://cstoemm7gfivr" path="res://scripts/gui/menu.gd" id="3_c01mt"]
+[ext_resource type="Texture2D" uid="uid://qjw8jogbq8km" path="res://images/crosshair.png" id="4_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://c2e006d500dh7" path="res://scenes/menus/lobbyMenu.tscn" id="5_vcsgt"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_vcsgt"]
+properties/0/path = NodePath("RoundTimer:wait_time")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Main" type="Node3D" unique_id=918015626]
+script = ExtResource("1_rarhs")
+round_time = null
+timeout_time = null
+is_timeout = null
+match_amount = null
+current_match = null
+game_is_done = null
+
+[node name="Loaded Map" type="Node3D" parent="." unique_id=715945381]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2138043211]
+_spawnable_scenes = PackedStringArray("uid://cim5haxg4xmsl", "uid://8ovmsfscrpun")
+spawn_path = NodePath("..")
+
+[node name="AOD" type="Control" parent="." unique_id=508426232]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="AOD" unique_id=823260]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+offset_transform_visual_only = false
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="AOD/MarginContainer" unique_id=196101091]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="AOD/MarginContainer/PanelContainer" unique_id=964828621]
+custom_minimum_size = Vector2(80, 35)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+
+[node name="User_name" type="Label" parent="AOD/MarginContainer/PanelContainer/MarginContainer" unique_id=1259900017]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "NAME "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLable" type="Label" parent="AOD" unique_id=1146127812]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Tme: "
+
+[node name="Menu_Handler" type="Node" parent="." unique_id=1151215756 node_paths=PackedStringArray("menus")]
+script = ExtResource("2_vcsgt")
+shown_menu = 5
+menus = [NodePath("../Host and join menu"), NodePath("../playerGui"), NodePath("../PauseMenu"), NodePath("../SettingsMenu"), NodePath("../DebugMenu"), NodePath("../LobbyMenu")]
+metadata/_custom_type_script = "uid://dv0mkpxxv48qr"
+
+[node name="playerGui" type="Control" parent="." unique_id=1060858817]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_c01mt")
+metadata/_custom_type_script = "uid://cstoemm7gfivr"
+
+[node name="Panel" type="Panel" parent="playerGui" unique_id=1865148447]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.847)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.4, 0.58)
+offset_transform_scale = Vector2(0.2, 0.2)
+offset_transform_visual_only = false
+
+[node name="Label" type="Label" parent="playerGui/Panel" unique_id=1399960911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.30527
+offset_right = -100.3053
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 117
+text = "HP: 150"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="playerGui" unique_id=1091417986]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="playerGui/Control" unique_id=59112818]
+texture_filter = 1
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_nxtc6")
+stretch_mode = 2
+
+[node name="PauseMenu" type="Control" parent="." unique_id=2010805943]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_c01mt")
+metadata/_custom_type_script = "uid://cstoemm7gfivr"
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseMenu" unique_id=1091767384]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.1)
+offset_transform_visual_only = false
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/MarginContainer" unique_id=1156649563]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="settings" type="Button" parent="PauseMenu/MarginContainer/VBoxContainer" unique_id=1686994049]
+layout_mode = 2
+text = "settings
+"
+
+[node name="quit" type="Button" parent="PauseMenu/MarginContainer/VBoxContainer" unique_id=2084639509]
+layout_mode = 2
+text = "quit
+"
+
+[node name="SettingsMenu" type="Control" parent="." unique_id=1318516347]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_c01mt")
+metadata/_custom_type_script = "uid://cstoemm7gfivr"
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsMenu" unique_id=646819664]
+custom_minimum_size = Vector2(10, 10)
+custom_maximum_size = Vector2(1040, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.1)
+offset_transform_visual_only = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsMenu/MarginContainer" unique_id=1775494935]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="SettingsMenu/MarginContainer/VBoxContainer" unique_id=1583218175]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="SettingsMenu/MarginContainer/VBoxContainer/PanelContainer" unique_id=769649213]
+layout_mode = 2
+tooltip_text = "allows you to hold space to bhop 
+( currently also auto vaults when holding against a vaultable ledge, this is a bug and might be fixed in the future )"
+text = "Auto Bhop"
+alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="SettingsMenu/MarginContainer/VBoxContainer" unique_id=1375738629]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="SettingsMenu/MarginContainer/VBoxContainer/PanelContainer2" unique_id=720118459]
+layout_mode = 2
+tooltip_text = "Mouse Sense ( in the wrong format, will be fixed in the future )"
+text = "0.001"
+placeholder_text = "Mouse Sens"
+
+[node name="PanelContainer3" type="PanelContainer" parent="SettingsMenu/MarginContainer/VBoxContainer" unique_id=2040243308]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="SettingsMenu/MarginContainer/VBoxContainer/PanelContainer3" unique_id=1142208381]
+layout_mode = 2
+tooltip_text = "Player FOV"
+text = "75"
+placeholder_text = "Mouse Sens"
+
+[node name="return_to_pause" type="Button" parent="SettingsMenu/MarginContainer" unique_id=955528840]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "return"
+
+[node name="DebugMenu" type="Control" parent="." unique_id=302472164]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_c01mt")
+metadata/_custom_type_script = "uid://cstoemm7gfivr"
+
+[node name="Panel" type="Panel" parent="DebugMenu" unique_id=1064431613]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="DebugMenu/Panel" unique_id=1687486323]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Debug Menu"
+
+[node name="Button" type="Button" parent="DebugMenu/Panel" unique_id=1954540724]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "return
+"
+
+[node name="LobbyMenu" parent="." unique_id=1466049775 instance=ExtResource("5_vcsgt")]
+
+[node name="Host and join menu" type="Control" parent="." unique_id=74435842]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_c01mt")
+metadata/_custom_type_script = "uid://cstoemm7gfivr"
+
+[node name="Panel" type="Panel" parent="Host and join menu" unique_id=1786104659]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Host and join menu/Panel" unique_id=1113021459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="HostLocal" type="Button" parent="Host and join menu/Panel/VBoxContainer" unique_id=697858852]
+layout_mode = 2
+text = "Host
+"
+
+[node name="JoinLocal" type="Button" parent="Host and join menu/Panel/VBoxContainer" unique_id=2061423346]
+layout_mode = 2
+text = "Join
+"
+
+[node name="RoundTimer" type="Timer" parent="." unique_id=119528211]
+wait_time = 180.0
+one_shot = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=942865734]
+replication_config = SubResource("SceneReplicationConfig_vcsgt")
+
+[connection signal="spawned" from="MultiplayerSpawner" to="." method="_on_multiplayer_spawner_spawned"]
+[connection signal="pressed" from="PauseMenu/MarginContainer/VBoxContainer/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="PauseMenu/MarginContainer/VBoxContainer/quit" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="SettingsMenu/MarginContainer/VBoxContainer/PanelContainer/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="pressed" from="SettingsMenu/MarginContainer/return_to_pause" to="." method="_on_return_to_pause_pressed"]
+[connection signal="pressed" from="DebugMenu/Panel/Button" to="." method="_on_button_pressed"]
+[connection signal="LauchedGame" from="LobbyMenu" to="." method="_on_lobby_menu_lauched_game"]
+[connection signal="pressed" from="Host and join menu/Panel/VBoxContainer/HostLocal" to="." method="_on_host_local_pressed"]
+[connection signal="pressed" from="Host and join menu/Panel/VBoxContainer/JoinLocal" to="." method="_on_join_local_pressed"]
+[connection signal="timeout" from="RoundTimer" to="." method="_on_round_timer_timeout"]

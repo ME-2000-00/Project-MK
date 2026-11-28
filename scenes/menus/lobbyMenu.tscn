@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://c2e006d500dh7"]
+
+[ext_resource type="Script" uid="uid://c1vrdni72fcd8" path="res://scripts/gui/lobby_menu.gd" id="1_58ian"]
+[ext_resource type="Script" uid="uid://bvc7fa8av5d4x" path="res://scripts/resources/map_resource.gd" id="3_i8sr5"]
+[ext_resource type="Script" uid="uid://hltdbq04qrxh" path="res://scripts/map_handler.gd" id="3_mo5o0"]
+[ext_resource type="PackedScene" uid="uid://bnf3hqttrvy4f" path="res://scenes/maps/RoofTops.tscn" id="5_cf0k1"]
+
+[sub_resource type="Resource" id="Resource_mo5o0"]
+script = ExtResource("3_i8sr5")
+map_name = "Roof Top"
+map = ExtResource("5_cf0k1")
+metadata/_custom_type_script = "uid://bvc7fa8av5d4x"
+
+[node name="Menu" type="Control" unique_id=1466049775]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_58ian")
+metadata/_custom_type_script = "uid://cstoemm7gfivr"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=926979982]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.1
+anchor_right = 0.95
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=2089451564]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer" unique_id=300388602]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Players" type="ItemList" parent="MarginContainer/Control" unique_id=1004788044]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="FriendList" type="ItemList" parent="MarginContainer/Control" unique_id=2106369751]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0517578e-05
+grow_vertical = 2
+fixed_icon_size = Vector2i(32, 32)
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/Control" unique_id=1884570256]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -2.0000305
+offset_right = 1.9999695
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Control" unique_id=1416776515]
+layout_mode = 0
+offset_left = 302.4
+offset_top = -23.800003
+offset_right = 370.4
+offset_bottom = -0.80000305
+tooltip_text = "Click any of these names to invite them into the game"
+mouse_filter = 0
+text = "Invitable"
+
+[node name="Label2" type="Label" parent="MarginContainer/Control" unique_id=1221577997]
+layout_mode = 0
+offset_left = 1.3999634
+offset_top = -24.800003
+offset_right = 69.39996
+offset_bottom = -1.800003
+text = "Joined"
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1684093739]
+layout_mode = 2
+size_flags_vertical = 0
+text = "MapName"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer" unique_id=256017127]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="MenuButton" type="MenuButton" parent="MarginContainer/PanelContainer2" unique_id=888649767]
+layout_mode = 2
+text = "Maps
+"
+
+[node name="Start_Button" type="Button" parent="." unique_id=1769737697]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -8.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+text = "Start Game
+"
+
+[node name="MapHandler" type="Node" parent="." unique_id=1917354090]
+script = ExtResource("3_mo5o0")
+Maps = Array[ExtResource("3_i8sr5")]([SubResource("Resource_mo5o0")])
+metadata/_custom_type_script = "uid://hltdbq04qrxh"
+
+[connection signal="item_clicked" from="MarginContainer/Control/FriendList" to="." method="_on_friend_list_item_clicked"]
+[connection signal="pressed" from="Start_Button" to="." method="_on_start_button_pressed"]
